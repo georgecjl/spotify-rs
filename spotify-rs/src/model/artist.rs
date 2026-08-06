@@ -39,8 +39,10 @@ pub struct SimplifiedArtist {
 }
 
 // Used only to deserialize JSON responses with arrays that are named objects.
+#[serde_with::serde_as]
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub(crate) struct Artists {
+    #[serde_as(as = "serde_with::VecSkipError<_>")]
     pub(crate) artists: Vec<Artist>,
 }
 

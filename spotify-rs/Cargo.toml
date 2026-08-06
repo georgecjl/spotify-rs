@@ -25,6 +25,7 @@ tracing = "0.1"
 spotify-rs-macros = { path = "../spotify-rs-macros", version = "0.1.0" }
 snafu = "0.8.5"
 tokio = { version = "1.32", features = ["time"] }
+serde_with = "3.21.0"
 
 [dev-dependencies]
 dotenvy = "0.15.7"
