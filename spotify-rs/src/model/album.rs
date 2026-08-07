@@ -78,8 +78,10 @@ pub struct SavedAlbum {
 }
 
 // Used only to deserialize JSON responses with arrays that are named objects.
+#[serde_with::serde_as]
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub(crate) struct Albums {
+    #[serde_as(as = "serde_with::VecSkipError<_>")]
     pub(crate) albums: Vec<Album>,
 }
 
